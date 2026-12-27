@@ -50,3 +50,62 @@ spec:
           rm -rf "${WORKSPACE_SOURCE_PATH}"/..?*
         fi
 
+---
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  name: flake8
+spec:
+  description: This task will lint the source code with flake8.
+  workspaces:
+    - name: source
+  params:
+    - name: args
+      description: Arguments to pass to flake8
+      type: string
+      default: "service --count --max-complexity=10 --max-line-length=127 --statistics"
+  steps:
+    - name: lint
+      image: python:3.9-slim
+      workingDir: $(workspaces.source.path)
+      script: |
+        #!/bin/bash
+        set -e
+        echo "***** Installing flake8 ... *****"
+        python -m pip install --quiet flake8==4.0.1
+        echo "***** Linting the source code ... *****"
+        flake8 $(params.args)
+        echo "Lint passed"
+---
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  name: nose
+spec:
+  description: This task will install the dependencies and run nosetests.
+  workspaces:
+    - name: source
+  params:
+    - name: args
+      description: Arguments to pass to nose
+      type: string
+      default: "-v"
+    - name: database_uri
+      description: Database connection string used by the tests
+      type: string
+      default: "sqlite:////tmp/test.db"
+  steps:
+    - name: nosetests
+      image: python:3.9-slim
+      workingDir: $(workspaces.source.path)
+      env:
+        - name: DATABASE_URI
+          value: $(params.database_uri)
+      script: |
+        #!/bin/bash
+        set -e
+        echo "***** Installing dependencies ... *****"
+        python -m pip install --quiet "setuptools<58.2" wheel
+        python -m pip install --quiet -r requirements.txt
+        echo "***** Running nosetests with $DATABASE_URI *****"
+        nosetests $(params.args)
