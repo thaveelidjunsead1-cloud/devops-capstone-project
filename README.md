@@ -4,6 +4,7 @@
 
 A customer accounts microservice for an e-commerce website. It exposes a REST API to create, read, update, delete, and list customer accounts, and is tested, secured, containerized, and deployed to Kubernetes through automated CI/CD pipelines.
 
+![Build Status](https://github.com/thaveelidjunsead1-cloud/devops-capstone-project/actions/workflows/ci-build.yaml/badge.svg)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Python 3.9](https://img.shields.io/badge/Python-3.9-green.svg)](https://shields.io/)
 
