@@ -1,4 +1,8 @@
-# DevOps Capstone Template
+# devops-capstone-project
+
+**Project name:** devops-capstone-project
+
+A customer accounts microservice for an e-commerce website. It exposes a REST API to create, read, update, delete, and list customer accounts, and is tested, secured, containerized, and deployed to Kubernetes through automated CI/CD pipelines.
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Python 3.9](https://img.shields.io/badge/Python-3.9-green.svg)](https://shields.io/)
